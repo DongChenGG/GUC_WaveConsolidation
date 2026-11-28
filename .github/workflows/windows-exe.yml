@@ -28,8 +28,9 @@ jobs:
         with:
           name: WMS-Wave-Assistant-Windows-x64
           path: |
-            source/dist/WMS-Wave-Assistant.exe
-            source/dist/WMS-Wave-Assistant.exe.sha256
-            source/dist/WMS-Wave-Assistant.build.json
+            source/dist/WMS-Wave-Assistant*.exe
+            source/dist/WMS-Wave-Assistant*.exe.sha256
+            source/dist/WMS-Wave-Assistant*.build.json
           if-no-files-found: error
           retention-days: 7
+
