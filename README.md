@@ -1,47 +1,25 @@
-# WMS Wave Assistant v0.8.2
+# WMS Wave Assistant v0.8.3
 
-**v0.8.2 正式版。** Windows x64，中文 / Español。EXE 包含 Python 和 Chromium；桌面窗口需要 Edge WebView2 Runtime。EXE 尚未代码签名，Smart App Control 可能拦截；本次功能更新不解决签名问题。
+**v0.8.3 正式版。** Windows x64，中文 / Español。EXE 包含 Python 和 Chromium；桌面窗口需要 Edge WebView2 Runtime。EXE 尚未代码签名，Smart App Control 可能拦截；本次功能更新不解决签名问题。
 
-## v0.8.2 更新
+## v0.8.3 更新
 
-- 尾波时间列表先显式滚动至目标选项，再点击并等待选中值；避免直接点击屏幕外的 12 点超时。WMS 只读验证保存了 11/25/2026 12:00 PM 至 11/26/2026 12:00 PM，并执行 Search（无匹配记录）。未创建或取消生产波次。
-- Single / Top-selling 的兜底分为地堆、货架低位、货架高位三个有限批次；不再清空全部虚拟区条件，不把地堆与货架混放。无法归入这些区域的包裹留置。
-- Flex 不受 30 包门槛限制；目标 0 表示所选范围有多少放多少，指定目标从 1 包起。Box 分组仍按正常密度估算，避免小单量拆成大量小波次。首波 / 尾波保留最低门槛。
+- Flex Box 默认按 3 个完整巷道分批，目标为 0 或指定包裹数都适用；目标不足时继续细分，不把整区直接作为首批提交。Pallet/Bin 仍按整区 L/H。
+- 波次核验按创建人逐行过滤、按 wave number 去重；分页因并发操作重复时结束本轮扫描，下一次重新查询，不因其他账号记录直接报错。失败波次和确实无法取得回执仍保留记录。
+- **新建一轮并开始**归档旧进度和未决提交，不重放旧任务。**继续当前小节点**才恢复原流程。历史波次不删除，旧未决提交保存在 backups 和 archived_pending，可人工复查。
+- 数据独立保存在用户目录 `.wms-wave-assistant`，删除 EXE 不删除数据；新建流程不再被旧记录卡住。
+- 尾波日期筛选为可选、默认关闭；启用时使用美东昨日 12:00 至今日 12:00。日期设置失败自动记录警告并改为不限制时间，可能包含截单后的订单。
+- 爆品上下限统一 **6–9999**，包括锁定、释放、预算查询与剩余核验。
+- 复用已验证未被修改的筛选值；更换巷道只更新选区，同样的件数、虚拟区不重复填写。页面恢复或手工修改后重新设置。
+- **关闭进程 / 重启软件**取代旧退出按钮。重启等待旧进程退出，不自动恢复任务。
+- 每次运行完成、异常停止及正常关闭自动保存 JSON 报告，含台账和完整事件日志；界面显示路径并可打开日志文件夹。强制结束进程时无法执行导出回调，已有事件日志和台账仍持续落盘。
+- EXE 文件名包含版本号：`WMS-Wave-Assistant-v0.8.3.exe`。
 
-## 历史更新
+自动测试使用模拟页面，不等同于生产 WMS 实单验证。同一账号同时创建波次仍无法仅凭创建人和时间绝对区分归属；推荐各操作员使用自己的账号。
 
-- 取消悬浮监控与托盘隐藏；关闭主窗口真正退出。Windows 使用进程树作业对象，异常退出时系统清理所属浏览器子进程，不影响其他浏览器。
-- 尾波直接 Top-selling → Single → Multis → 剩余核验，不自动解除旧锁。
-- 尾波所有查询（包括兜底和核验）固定 Outbound order created at 为美东昨日 12:00 至今日 12:00；跨午夜续跑不改变该轮范围。旧任务续跑保留旧计划，新范围需新建尾波。
-- 波次表 Reset 后等待旧请求结束再 Search，避免迟到结果覆盖新波次。
-- Flex 同时勾选解锁与锁定时先解除所选旧锁；锁定无可用包裹明确显示未创建，并提示可能的 Single 锁占用。不会自动解除未勾选的锁。
+## 放单逻辑思维导图 · v0.8.3
 
-## 台账复盘修复
-
-- 新建 Flex 与继续旧任务分离。旧取消操作重新读取为 Created 时保留锁单，新 Flex 不被旧首波取消流程阻塞；继续任务仍从原节点执行。
-- 新任务准备期间保持所选模式，不再因旧台账跳回首波。
-- 主窗口显示 Top-selling / Single 锁单完整 Wave #、包裹数和最后记录状态；手工操作后的当前状态以 WMS 为准。
-- 保存逐动作时间线、提交查询快照和完成时间；成功后清除历史错误。
-- 爆品先查 6–999，全量在预算内时省去逐级门槛试探。
-- 查询 Total package 与实际成波数量偏差仍需现场核对；本版不保证实际波次恰好达到目标或最低包裹数。
-
-## v0.8.2 新功能
-
-- Flex 每个释放区域可设置目标包裹数：0 不限，1–1000000 为目标。按实际波次累计，暂停后保留进度；超过余额的范围会二分巷道，无法再拆则留置。Ground 无巷道可拆。实时订单变化可能使实际数量超过目标。
-- 黑底、青红错位的原创 W 图标，用于 EXE 和工作台。
-- 本次正式版包含 v0.8.2 测试版功能及后续台账复盘修复。自动测试不等于生产 WMS 的实单验证。
-
-## v0.8.2 恢复与页面等待修复
-
-- 已在汇波页时等待页面加载，不因 Reset 短暂消失重新导航。
-- 英文判断使用实际表单，不依赖页眉语言按钮；区分页面未就绪、中文界面和登录过期。
-- 每个区域、高低位、Box 巷道批次保存进度。刷新或重新打开助手后，点击“继续当前小节点”；已成功的小节点不会重跑。
-- 提交结果尚未返回时先接收该次结果，成功后自动进入下一批，避免重复提交。
-- 旧版任务没有保存巷道断点，无法还原旧版未记录的位置；精确小节点恢复适用于本版记录的进度。
-
-## 放单逻辑思维导图 · v0.8.2
-
-以下描述 **v0.8.2 正式版**。下载请使用 [GitHub Release v0.8.2](https://github.com/DongChenGG/GUC_WaveConsolidation/releases/tag/v0.8.2)，规则不适用于旧版任务的续跑计划。
+以下描述 **v0.8.3 正式版**。下载请使用 [GitHub Release v0.8.3](https://github.com/DongChenGG/GUC_WaveConsolidation/releases/tag/v0.8.3)，规则不适用于旧版任务的续跑计划。
 
 ### 首波、尾波与 Flex
 
@@ -60,10 +38,10 @@ mindmap
     首波
       1 放爆品
         查询目标尽量接近且不超过 1500 包
-        下限从 100 调整，上限 999
+        下限从 100 调整，上限 9999
         按区域和 L/H 释放
       2 锁定剩余爆品
-        全仓 One item only，6–999
+        全仓 One item only，6–9999
       3 锁定剩余 Single
         全仓 One item only，件数留空
       4 释放 Multis
@@ -78,7 +56,7 @@ mindmap
     尾波
       固定美东昨日12点至今日12点
       1 释放 Top-selling
-        One item only，6–999
+        One item only，6–9999
         正常区域、地堆与货架分开兜底
         不设 1500 包预算
       2 释放 Single
@@ -96,7 +74,7 @@ mindmap
         爆品、Single
         快捷选择区域不会自动附加锁单
       21 个释放区域节点
-        Top-selling，6–999
+        Top-selling，6–9999
         Single，1–5
         Multis，All
         每类可选 Ground 及 Pallet、Box、Bin 的 L/H
@@ -183,14 +161,14 @@ mindmap
 
 ## 开始
 
-关闭旧版，运行 v0.8.2并登录 WMS。**WMS 网页必须切换为 English**，助手本身可用中文或西语。运行中不要使用同一账号在其他窗口创建或取消波次。
+关闭旧版，运行 v0.8.3并登录 WMS。**WMS 网页必须切换为 English**，助手本身可用中文或西语。可由其他账号并行操作；请勿手工改动自动化正在填写的查询标签页。
 
-首波和尾波现在是固定流程。点击“开始运行”新建一轮并保留已有波次与台账；点击“继续上次任务”继续原版本的计划和进度（包括旧次波）。新任务不再提供次波。未决提交先核对结果，避免重复提交。
+首波和尾波现在是固定流程。点击“开始运行”新建一轮并保留已有波次与台账；点击“继续上次任务”继续原版本的计划和进度（包括旧次波）。新任务不再提供次波。继续任务会核对未决提交；新建任务将旧记录归档。
 
 ## 首波
 
-1. 按区域、L/H 释放 Top-selling，查询目标尽量接近且不超过 1500 包（6–999 范围内，从 100 起调整下限）。
-2. 锁定剩余爆品（全仓 One item only，6–999）。
+1. 按区域、L/H 释放 Top-selling，查询目标尽量接近且不超过 1500 包（6–9999 范围内，从 100 起调整下限）。
+2. 锁定剩余爆品（全仓 One item only，6–9999）。
 3. 锁定 Single（全仓 One item only，不限制 Package quantity）。
 4. 分区、L/H 释放 Multis，使用 All + Clean-up Multis 合并三种类型。
 5. 解除本程序记录的 Single 锁定。
@@ -201,16 +179,16 @@ mindmap
 
 ## 尾波
 
-Top-selling 6–999 → Single（One item only，**Package quantity 留空**）→ Multis → 查询并记录剩余包裹后结束。
+Top-selling 6–9999 → Single（One item only，**Package quantity 留空**）→ Multis → 查询并记录剩余包裹后结束。
 
-尾波的 Single 不按件数排除爆品；按照用户指定的先 Top-selling 后 Single 顺序运行。所有查询固定在本轮保存的美东昨日中午到今日中午，截单后订单排除。已有锁不自动解除，可在 Flex 中明确选择。
+尾波的 Single 不按件数排除爆品；按照用户指定的先 Top-selling 后 Single 顺序运行。可选择美东昨日中午到今日中午；关闭选项或控件失败后不限制时间。已有锁不自动解除，可在 Flex 中明确选择。
 
 ## Flex 自选放单
 
 固定首波/尾波的自选节点功能移到 Flex：
 - 锁定 / 解除锁定：全仓锁爆品、锁 Single、解除已记录的爆品或 Single 锁定，按界面显示顺序执行。
 - 释放区域：Top-selling / Single / Multis 各自可选 Ground、Pallet L/H、Box L/H、Bin L/H，共 21 个独立节点。
-- Top-selling 使用 6–999；Single 使用 1–5；Multis 使用 All + Clean-up Multis。
+- Top-selling 使用 6–9999；Single 使用 1–5；Multis 使用 All + Clean-up Multis。
 - **只处理勾选区域，不自动进行全仓兜底或剩余核验。** 无选项时不能启动。
 - 每个释放区域可设置提交批次上限，0 不限；一次提交可能生成多个波次。达到后进入下个所选区域。
 - 快捷按钮只选择释放区域，不自动附加锁单或解锁。订单仍处于锁定状态时，需要明确选择对应解锁动作。
@@ -218,7 +196,7 @@ Top-selling 6–999 → Single（One item only，**Package quantity 留空**）�
 
 ## Box 先大后小查询
 
-每个 Box L/H、类型先查询整区（Zone Info 留空，只选虚拟区）。首波/尾波总量少于 30 时留置；Flex 总量大于 0 即可释放；稀疏且达到门槛时整区释放。总量大时按总量估算分组，密集区保持至少配置的完整巷道数（默认 3）。局部不足 30 时成倍扩大范围，不再一次增加一个巷道。每个范围的实际 Search 数量才用于提交判断；估算不作为包裹分配保证。
+每个 Box L/H、类型先查询整区（Zone Info 留空，只选虚拟区）。首波/尾波总量少于 30 时留置；首波/尾波稀疏且达到门槛时整区释放。Flex 总量大于 0 后仍按配置巷道数分组（默认 3），不足 30 也可释放。总量大时按总量估算分组，密集区保持至少配置的完整巷道数（默认 3）。局部不足 30 时成倍扩大范围，不再一次增加一个巷道。每个范围的实际 Search 数量才用于提交判断；估算不作为包裹分配保证。
 
 Pallet / Bin 直接整区 L/H。Box 边界使用 130–131 和 178–179 巷道，通过虚拟区取交集。单区域 Totally included，混区 Include。首波/尾波释放至少 30 包（配置更高时遵守更高值），Flex 和暂存隔离不受该门槛限制。
 
@@ -230,9 +208,9 @@ Pallet / Bin 直接整区 L/H。Box 边界使用 130–131 和 178–179 巷道�
 
 ## Español
 
-Versión oficial v0.8.2. WMS debe estar en **English**. Primera: top hasta 1500 → reservar top → reservar Single → Multis → cancelar reserva Single → Single 1–4 → cancelar reserva top; sin auditoría final. Final: top → Single sin filtro de cantidad → Multis → pendientes. Todas las consultas se limitan a ayer 12:00–hoy 12:00, America/New_York; no cancela reservas automáticamente.
+Versión oficial v0.8.3. WMS debe estar en **English**. Primera: top hasta 1500 → reservar top → reservar Single → Multis → cancelar reserva Single → Single 1–4 → cancelar reserva top; sin auditoría final. Final: top → Single sin filtro de cantidad → Multis → pendientes. Fecha opcional (desactivada por defecto); si falla, continúa sin límite de fecha; no cancela reservas automáticamente.
 
-Flex permite seleccionar reservas y zonas Ground / Pallet / Box / Bin, L/H, para Top-selling (6–999), Single (1–5) y Multis. Solo ejecuta las zonas marcadas, sin pasada global. Box consulta primero toda la zona, luego divide por volumen y amplía por duplicación cuando faltan paquetes. Flex libera desde 1 paquete; objetivo 0 sin límite. Single/Top nunca mezclan Ground con estanterías, tampoco en la pasada final. Continuar conserva el plan anterior; iniciar usa el nuevo plan.
+Flex permite seleccionar reservas y zonas Ground / Pallet / Box / Bin, L/H, para Top-selling (6–9999), Single (1–5) y Multis. Solo ejecuta las zonas marcadas, sin pasada global. Box consulta primero toda la zona, luego divide por volumen y amplía por duplicación cuando faltan paquetes. Flex libera desde 1 paquete; objetivo 0 sin límite. Single/Top nunca mezclan Ground con estanterías, tampoco en la pasada final. Continuar conserva el plan anterior; iniciar usa el nuevo plan.
 
 ## 构建
 
