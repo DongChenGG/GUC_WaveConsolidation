@@ -1,8 +1,16 @@
-# WMS Wave Assistant v0.8.4
+# WMS Wave Assistant v0.8.5
 
-**v0.8.4 正式版。** Windows x64，中文 / Español。EXE 包含 Python 和 Chromium；桌面窗口需要 Edge WebView2 Runtime。EXE 尚未代码签名，Smart App Control 可能拦截；本次功能更新不解决签名问题。
+**v0.8.5 正式版。** Windows x64，中文 / Español。EXE 包含 Python 和 Chromium；桌面窗口需要 Edge WebView2 Runtime。EXE 尚未代码签名，Smart App Control 可能拦截；本次功能更新不解决签名问题。
 
-## v0.8.4 更新
+## v0.8.5 更新
+
+- 尾波日期选择使用真实 WMS 验证过的点击路径：只修改需要变化的时分秒，直接切换起止时间，不发送 Escape、不执行脚本滚动。日期仍为可选项。
+- 已实测美东 2026-11-29 12:00:00 至 2026-11-30 12:00:00 保存、Search 及页面切换后的值。
+- 新波次基线和轮询只筛选当前 Creator 的 Created 波次，不扫描 Confirmed 历史。若波次在读取前已被其他操作员确认，Created 查询可能无法捕获回执，程序保留待核对记录，不重复提交。
+- 取消暂存及恢复取消结果均直接查询具体 wave number（不限状态），不再预扫历史全表。
+- Created 查询为空且没有分页控件时立即返回；已登录首页优先通过 Outbound 菜单进入汇波页面。
+
+### v0.8.4 保留修复
 
 - Flex 的“仅 Multis / 仅 Single / 仅 Top-selling / 全选释放区域 / 清空释放区域”只调整释放区域，保留已选择的锁定、解除锁定选项。
 - 登录 WMS 与任务选择独立；打开浏览器不会自动切换到历史 Flex，也不会恢复历史任务。
@@ -19,13 +27,13 @@
 - 复用已验证未被修改的筛选值；更换巷道只更新选区，同样的件数、虚拟区不重复填写。页面恢复或手工修改后重新设置。
 - **关闭进程 / 重启软件**取代旧退出按钮。重启等待旧进程退出，不自动恢复任务。
 - 每次运行完成、异常停止及正常关闭自动保存 JSON 报告，含台账和完整事件日志；界面显示路径并可打开日志文件夹。强制结束进程时无法执行导出回调，已有事件日志和台账仍持续落盘。
-- EXE 文件名包含版本号：`WMS-Wave-Assistant-v0.8.4.exe`。
+- EXE 文件名包含版本号：`WMS-Wave-Assistant-v0.8.5.exe`。
 
 自动测试使用模拟页面，不等同于生产 WMS 实单验证。同一账号同时创建波次仍无法仅凭创建人和时间绝对区分归属；推荐各操作员使用自己的账号。
 
-## 放单逻辑思维导图 · v0.8.4
+## 放单逻辑思维导图 · v0.8.5
 
-以下描述 **v0.8.4 正式版**。下载请使用 [GitHub Release v0.8.4](https://github.com/DongChenGG/GUC_WaveConsolidation/releases/tag/v0.8.4)，规则不适用于旧版任务的续跑计划。
+以下描述 **v0.8.5 正式版**。下载请使用 [GitHub Release v0.8.5](https://github.com/DongChenGG/GUC_WaveConsolidation/releases/tag/v0.8.5)，规则不适用于旧版任务的续跑计划。
 
 ### 首波、尾波与 Flex
 
@@ -167,7 +175,7 @@ mindmap
 
 ## 开始
 
-关闭旧版，运行 v0.8.4并登录 WMS。**WMS 网页必须切换为 English**，助手本身可用中文或西语。可由其他账号并行操作；请勿手工改动自动化正在填写的查询标签页。
+关闭旧版，运行 v0.8.5并登录 WMS。**WMS 网页必须切换为 English**，助手本身可用中文或西语。可由其他账号并行操作；请勿手工改动自动化正在填写的查询标签页。
 
 首波和尾波现在是固定流程。点击“开始运行”新建一轮并保留已有波次与台账；点击“继续上次任务”继续原版本的计划和进度（包括旧次波）。新任务不再提供次波。继续任务会核对未决提交；新建任务将旧记录归档。
 
@@ -214,7 +222,7 @@ Pallet / Bin 直接整区 L/H。Box 边界使用 130–131 和 178–179 巷道�
 
 ## Español
 
-Versión oficial v0.8.4. WMS debe estar en **English**. Primera: top hasta 1500 → reservar top → reservar Single → Multis → cancelar reserva Single → Single 1–4 → cancelar reserva top; sin auditoría final. Final: top → Single sin filtro de cantidad → Multis → pendientes. Fecha opcional (desactivada por defecto); si falla, continúa sin límite de fecha; no cancela reservas automáticamente.
+Versión oficial v0.8.5. WMS debe estar en **English**. Primera: top hasta 1500 → reservar top → reservar Single → Multis → cancelar reserva Single → Single 1–4 → cancelar reserva top; sin auditoría final. Final: top → Single sin filtro de cantidad → Multis → pendientes. Fecha opcional (desactivada por defecto); si falla, continúa sin límite de fecha; no cancela reservas automáticamente.
 
 Flex permite seleccionar reservas y zonas Ground / Pallet / Box / Bin, L/H, para Top-selling (6–9999), Single (1–5) y Multis. Solo ejecuta las zonas marcadas, sin pasada global. Box consulta primero toda la zona, luego divide por volumen y amplía por duplicación cuando faltan paquetes. Flex libera desde 1 paquete; objetivo 0 sin límite. Single/Top nunca mezclan Ground con estanterías, tampoco en la pasada final. Continuar conserva el plan anterior; iniciar usa el nuevo plan.
 
