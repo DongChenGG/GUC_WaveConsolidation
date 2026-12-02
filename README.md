@@ -1,6 +1,12 @@
-# WMS Wave Assistant v0.8.6
+# WMS Wave Assistant v0.8.7
 
-**v0.8.6 正式版。** Windows x64，中文 / Español。EXE 包含 Python 和 Chromium；桌面窗口需要 Edge WebView2 Runtime。EXE 尚未代码签名，Smart App Control 可能拦截；本次功能更新不解决签名问题。
+**v0.8.7 正式版。** Windows x64，中文 / English / Español。EXE 包含 Python 和 Chromium；桌面窗口需要 Edge WebView2 Runtime。EXE 尚未代码签名，Smart App Control 可能拦截；本次功能更新不解决签名问题。
+
+## v0.8.7 更新
+
+- 新增 English 界面，右上角语言菜单可切换中文 / English / Español，并记住本机选择。
+- 英文化首波、尾波、Flex 选择、目标包裹数、锁单记录、时间选项、报告入口与常用进度提示。原始台账和未映射的 WMS/系统错误保留原文，方便排查。
+- 放单业务规则不变，WMS 网页仍须使用 English。
 
 ## v0.8.6 更新
 
@@ -34,13 +40,13 @@
 - 复用已验证未被修改的筛选值；更换巷道只更新选区，同样的件数、虚拟区不重复填写。页面恢复或手工修改后重新设置。
 - **关闭进程 / 重启软件**取代旧退出按钮。重启等待旧进程退出，不自动恢复任务。
 - 每次运行完成、异常停止及正常关闭自动保存 JSON 报告，含台账和完整事件日志；界面显示路径并可打开日志文件夹。强制结束进程时无法执行导出回调，已有事件日志和台账仍持续落盘。
-- EXE 文件名包含版本号：`WMS-Wave-Assistant-v0.8.6.exe`。
+- EXE 文件名包含版本号：`WMS-Wave-Assistant-v0.8.7.exe`。
 
 自动测试使用模拟页面，不等同于生产 WMS 实单验证。同一账号同时创建波次仍无法仅凭创建人和时间绝对区分归属；推荐各操作员使用自己的账号。
 
-## 放单逻辑思维导图 · v0.8.6
+## 放单逻辑思维导图 · v0.8.7
 
-以下描述 **v0.8.6 正式版**。下载请使用 [GitHub Release v0.8.6](https://github.com/DongChenGG/GUC_WaveConsolidation/releases/tag/v0.8.6)，规则不适用于旧版任务的续跑计划。
+以下描述 **v0.8.7 正式版**。下载请使用 [GitHub Release v0.8.7](https://github.com/DongChenGG/GUC_WaveConsolidation/releases/tag/v0.8.7)，规则不适用于旧版任务的续跑计划。
 
 ### 首波、尾波与 Flex
 
@@ -182,7 +188,7 @@ mindmap
 
 ## 开始
 
-关闭旧版，运行 v0.8.6并登录 WMS。**WMS 网页必须切换为 English**，助手本身可用中文或西语。可由其他账号并行操作；请勿手工改动自动化正在填写的查询标签页。
+关闭旧版，运行 v0.8.7并登录 WMS。**WMS 网页必须切换为 English**，助手本身可用中文或西语。可由其他账号并行操作；请勿手工改动自动化正在填写的查询标签页。
 
 首波和尾波现在是固定流程。点击“开始运行”新建一轮并保留已有波次与台账；点击“继续上次任务”继续原版本的计划和进度（包括旧次波）。新任务不再提供次波。继续任务会核对未决提交；新建任务将旧记录归档。
 
@@ -229,7 +235,7 @@ Pallet / Bin 直接整区 L/H。Box 边界使用 130–131 和 178–179 巷道�
 
 ## Español
 
-Versión oficial v0.8.6. WMS debe estar en **English**. Primera: top hasta 1500 → reservar top → reservar Single → Multis → cancelar reserva Single → Single 1–4 → cancelar reserva top; sin auditoría final. Final: top → Single sin filtro de cantidad → Multis → pendientes. Fecha opcional (desactivada por defecto); si falla, continúa sin límite de fecha; no cancela reservas automáticamente.
+Versión oficial v0.8.7. WMS debe estar en **English**. Primera: top hasta 1500 → reservar top → reservar Single → Multis → cancelar reserva Single → Single 1–4 → cancelar reserva top; sin auditoría final. Final: top → Single sin filtro de cantidad → Multis → pendientes. Fecha opcional (desactivada por defecto); si falla, continúa sin límite de fecha; no cancela reservas automáticamente.
 
 Flex permite seleccionar reservas y zonas Ground / Pallet / Box / Bin, L/H, para Top-selling (6–9999), Single (1–5) y Multis. Solo ejecuta las zonas marcadas, sin pasada global. Box consulta primero toda la zona, luego divide por volumen y amplía por duplicación cuando faltan paquetes. Flex libera desde 1 paquete; objetivo 0 sin límite. Single/Top nunca mezclan Ground con estanterías, tampoco en la pasada final. Continuar conserva el plan anterior; iniciar usa el nuevo plan.
 
